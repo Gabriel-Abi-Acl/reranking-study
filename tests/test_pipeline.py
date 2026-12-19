@@ -126,11 +126,18 @@ def test_placeholder_labels_point_at_real_documents() -> None:
         assert all(grade > 0 for grade in query.relevance.values())
 
 
-def test_readme_skeleton_and_ci_pin_and_empty_env_example() -> None:
+def test_readme_and_ci_pin_and_empty_env_example() -> None:
     readme = Path("README.md").read_text(encoding="utf-8")
-    for heading in ("Objetivo", "Hipótese", "Metodologia planejada", "Como rodar", "Roadmap"):
-        assert heading in readme
-    assert "PR2" in readme and "PR3" in readme and "PR4" in readme
+    for heading in ("Busca com evidências", "Objetivo", "Hipóteses", "Metodologia", "Como rodar"):
+        assert f"## {heading}" in readme
+    for reference in (
+        "https://gabriel-abi-acl.github.io/eval-harness/busca/",
+        "src/reranking_study/evidence.py",
+        "data/eval/v1",
+        "evaluate-retrieval",
+        "cross-encoder",
+    ):
+        assert reference in readme
     assert not any(
         "\U0001f300" <= char <= "\U0001faff" or "\u2600" <= char <= "\u27bf" for char in readme
     )
